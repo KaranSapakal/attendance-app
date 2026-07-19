@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Attendance App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1><i class="fas fa-calendar-check"></i> Attendance Tracker</h1>
+            <div id="live-clock">00:00:00</div>
+            <div id="today-date">Date</div>
+        </header>
+
+        <main>
+            <section class="punch-section">
+                <button id="punch-btn" class="punch-in">
+                    <span id="punch-text">PUNCH IN</span>
+                    <span id="punch-time">--:--</span>
+                </button>
+                <div class="status-indicator" id="status">Status: Offline</div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="label">Total CO Days</span>
+                    <span class="value" id="total-days">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Remaining Hours</span>
+                    <span class="value" id="remaining-hours">0.0</span>
+                </div>
+            </section>
+
+            <section class="tabs">
+                <button class="tab-btn active" data-tab="history">History</button>
+                <button class="tab-btn" data-tab="calendar">Calendar</button>
+                <button class="tab-btn" data-tab="report">Report</button>
+            </section>
+
+            <section id="history" class="tab-content active">
+                <ul id="history-list">
+                    <!-- Logs will appear here -->
+                </ul>
+            </section>
+
+            <section id="calendar" class="tab-content">
+                <div id="calendar-container">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </section>
+
+            <section id="report" class="tab-content">
+                <div class="report-card">
+                    <h3>Monthly Summary</h3>
+                    <div id="monthly-stats"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <button id="reset-data"><i class="fas fa-trash"></i> Reset All Data</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
